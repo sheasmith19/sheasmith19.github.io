@@ -10,15 +10,15 @@
 :root{--ink:#18231d;--base:#102019;--green:#2c4b3a;--accent:#f4c06a;--muted:#5c6961;--line:#d5ddd4;--max:1220px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}body{margin:0;isolation:isolate;background:var(--base);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.55}a{color:inherit}button{font:inherit}img{display:block;width:100%;height:auto}button:focus-visible,a:focus-visible{outline:3px solid #ca8320;outline-offset:4px}
-body::before{content:""}
-body::before,.sketch-stage{
+body::before{
+  content:"";
   position:fixed;inset:0;z-index:-1;
   background:url("assets/cliffside.jpg") 53% center/cover no-repeat;
 }
 /* Clip the fixed artwork once the project description scrolls into view. */
 .hero{height:300vh;height:calc(100dvh + 200svh);clip-path:inset(0)}
-.sketch-stage{pointer-events:none;overflow:hidden}
-.sketch-stage img{position:absolute;opacity:0;filter:invert(1);mix-blend-mode:screen}
+.sketch-stage{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.sketch-stage img{position:absolute;opacity:0;filter:url(#paper-to-alpha)}
 @media(prefers-reduced-motion:reduce){.hero{height:200vh;height:calc(100dvh + 100svh)}}
 #overview{position:fixed;inset:0;pointer-events:none}
 #overview.hide-labels{visibility:hidden}
@@ -53,6 +53,17 @@ figure{margin:0}figcaption{font-size:.84rem;color:var(--muted);margin-top:10px}
 <body>
 <main>
 <section class="hero" aria-label="Cliffside platform under construction">
+<!-- Convert white paper to zero alpha and keep the sketch's pencil texture. -->
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+ <defs>
+  <filter id="paper-to-alpha" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+   <feColorMatrix type="matrix" values="0 0 0 0 1
+                                        0 0 0 0 1
+                                        0 0 0 0 1
+                                       -0.2126 -0.7152 -0.0722 1 0"/>
+  </filter>
+ </defs>
+</svg>
 <div class="sketch-stage">
 <img src="assets/sketch-frame.png" width="2540" height="1721" alt="Sketch of the suspended frame and cross members">
 <img src="assets/sketch-deck.png" width="2613" height="1765" alt="The same frame with the proposed decking drawn in">
